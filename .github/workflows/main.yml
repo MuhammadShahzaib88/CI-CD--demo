@@ -11,8 +11,16 @@ jobs:
    steps:
      - uses: actions/checkout@v4
 
-     - name: my first step
+     - name: Initialize Repo
        run: |
         echo "This is shahzaib bangash"
-        uname -a
+        uname -a   
         
+      - name: Check the docker instalition
+        run: |
+          docker 
+          docker images
+         
+      - name: Run Docker Container
+        run: |
+          docker run hello-word
