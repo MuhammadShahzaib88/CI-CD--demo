@@ -1,26 +1,27 @@
 name: my CICD Pipeline in Github Actions
 
 on:
-   push:
-     branches: main
+  push:
+    branches: [ main ]
 
 jobs:
   build:
-   runs-on: ubuntu-latest
+    runs-on: ubuntu-latest
 
-   steps:
-     - uses: actions/checkout@v4
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
 
-     - name: Initialize Repo
-       run: |
-        echo "This is shahzaib bangash"
-        uname -a   
-        
-      - name: Check the docker instalition
+      - name: Initialize Repo
         run: |
-          docker 
+          echo "This is shahzaib bangash"
+          uname -a
+
+      - name: Check the docker installation
+        run: |
+          docker --version
           docker images
-         
+
       - name: Run Docker Container
         run: |
-          docker run hello-word
+          docker run hello-world
